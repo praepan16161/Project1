@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - TTB Boiler Engineering</title>
+
+    <!-- Google Fonts (เพิ่มฟอนต์ Prompt สำหรับภาษาไทยที่สวยงามลงตัว) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =====================================================
+           RESET & INDUSTRIAL GREY BACKDROP
+        ===================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* เปลี่ยนฟอนต์หลักเป็น Prompt เพื่อความสวยงามของภาษาไทย */
+            font-family: "Prompt", sans-serif;
+            background-color: #e6ecf5;
+            background-image: 
+                linear-gradient(rgba(0, 26, 84, 0.05) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(0, 26, 84, 0.05) 1.5px, transparent 1.5px),
+                radial-gradient(circle at 15% 15%, rgba(204, 0, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 43, 127, 0.12) 0%, transparent 50%),
+                linear-gradient(135deg, #e2e7f0 0%, #cbd5e1 50%, #e2e8f0 100%);
+            background-size: 45px 45px, 45px 45px, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            color: #102a56;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND FACTORY WATERMARKS */
+        .bg-factory-left {
+            position: fixed;
+            top: 60px;
+            left: -30px;
+            width: 520px;
+            height: 750px;
+            background: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+            mask-image: linear-gradient(to bottom right, rgba(0,0,0,0.15), transparent 75%);
+            -webkit-mask-image: linear-gradient(to bottom right, rgba(0,0,0,0.15), transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+            filter: grayscale(80%) contrast(120%);
+        }
+
+        .bg-factory-right {
+            position: fixed;
+            bottom: -20px;
+            right: -40px;
+            width: 580px;
+            height: 700px;
+            background: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+            mask-image: linear-gradient(to top left, rgba(0,0,0,0.15), transparent 75%);
+            -webkit-mask-image: linear-gradient(to top left, rgba(0,0,0,0.15), transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+            filter: grayscale(80%) contrast(110%);
+        }
+
+        /* =====================================================
+           NAVBAR (RESPONSIVE)
+        ===================================================== */
+        nav {
+            height: 85px;
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0, 43, 127, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo-mobile {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 20px;
+            color: #001a54;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo-box {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #002b7f, #001a54);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: #0f244a;
+            text-decoration: none;
+            font-family: 'Prompt', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 10px 0;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 3.5px;
+            background: #002b7f;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #002b7f;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.nav-btn-contact {
+            background: #002b7f;
+            color: #ffffff;
+            font-size: 15px;
+            padding: 10px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 43, 127, 0.25);
+            cursor: pointer;
+        }
+
+        .nav-links a.nav-btn-contact::after {
+            display: none;
+        }
+
+        .nav-links a.nav-btn-contact:hover {
+            background: #001a54;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 43, 127, 0.35);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #001a54;
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           PAGE CONTAINER & BRAND LOGO
+        ===================================================== */
+        .service-page-container {
+            max-width: 1140px;
+            margin: 105px auto 90px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-left-brand-wrapper {
+            margin-bottom: 30px;
+            padding: 10px 0 15px;
+            position: relative;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-title-box {
+            display: inline-block;
+        }
+
+        .title-ttb {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4.5vw, 56px);
+            font-weight: 900;
+            color: #001a54;
+            line-height: 0.9;
+            letter-spacing: -0.5px;
+            display: block;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.6);
+        }
+
+        .title-boiler {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(42px, 5.5vw, 72px);
+            font-weight: 900;
+            color: #cc0000;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            display: block;
+            position: relative;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #cc0000 0%, #ff3333 50%, #cc0000 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 3s linear infinite;
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .title-boiler::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 5px;
+            background: #cc0000;
+            margin-top: 8px;
+            border-radius: 3px;
+        }
+
+        .brand-sub-blue {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 1.4vw, 16px);
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #001a54;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .brand-sub-red {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(12px, 1.2vw, 14px);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #cc0000;
+            text-transform: uppercase;
+        }
+
+        /* =====================================================
+           SERVICES GRID CARDS
+        ===================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 12px;
+            border: 1px solid #c9d7eb;
+            box-shadow: 0 5px 18px rgba(0, 26, 84, 0.07);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(0, 43, 127, 0.16);
+            border-color: #002b7f;
+            background: #ffffff;
+        }
+
+        .service-img-box {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .service-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-img-box img {
+            transform: scale(1.08);
+        }
+
+        .service-icon-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #002b7f, #001a54);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .service-card.red-theme .service-icon-badge {
+            background: linear-gradient(135deg, #cc0000, #990000);
+        }
+
+        .service-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .service-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #001a54;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .service-desc {
+            font-size: 14px;
+            color: #445577;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .service-features-list {
+            list-style: none;
+            background: #f4f7fc;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e9f5;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .service-features-list li {
+            font-size: 13.5px;
+            color: #002b7f;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.45;
+        }
+
+        .service-features-list li i {
+            color: #cc0000;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .service-btn-detail {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #002b7f;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 11px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .service-btn-detail:hover {
+            background: #cc0000;
+            box-shadow: 0 4px 14px rgba(204, 0, 0, 0.28);
+        }
+
+        /* =====================================================
+           WORKFLOW PROCESS SECTION
+        ===================================================== */
+        .workflow-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            border: 1px solid #c9d7eb;
+            padding: 40px 30px;
+            margin-top: 45px;
+            box-shadow: 0 5px 18px rgba(0, 26, 84, 0.07);
+        }
+
+        .workflow-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .workflow-header h2 {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 700;
+            color: #001a54;
+            margin-bottom: 8px;
+        }
+
+        .workflow-header p {
+            font-size: 15px;
+            color: #556b8e;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .workflow-step {
+            background: #f8fafc;
+            border: 1.5px solid #d8e3f5;
+            border-radius: 10px;
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-4px);
+            border-color: #002b7f;
+            box-shadow: 0 8px 20px rgba(0, 43, 127, 0.1);
+        }
+
+        .step-num {
+            width: 42px;
+            height: 42px;
+            background: #002b7f;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(0, 43, 127, 0.3);
+        }
+
+        .workflow-step h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #001a54;
+            margin-bottom: 8px;
+        }
+
+        .workflow-step p {
+            font-size: 13.5px;
+            color: #556b8e;
+            line-height: 1.5;
+        }
+
+        /* =====================================================
+           BOTTOM CTA BANNER
+        ===================================================== */
+        .service-cta-banner {
+            background: linear-gradient(135deg, #001a54, #002b7f);
+            border-radius: 12px;
+            padding: 45px 30px;
+            margin-top: 35px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 26, 84, 0.25);
+        }
+
+        .service-cta-banner h2 {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .service-cta-banner p {
+            font-size: 16px;
+            color: #d0e1fd;
+            margin-bottom: 25px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #cc0000;
+            color: #ffffff;
+            border: none;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 13px 34px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-call:hover {
+            background: #e60000;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(204, 0, 0, 0.5);
+        }
+
+        /* =====================================================
+           POPUP MODAL CONTACT HUB
+        ===================================================== */
+        .contact-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 15, 45, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contact-modal-content {
+            background: linear-gradient(135deg, #001744 0%, #002878 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 980px;
+            padding: 45px 40px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            animation: modalFadeIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .contact-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-modal-close:hover {
+            color: #ffffff;
+            background: #cc0000;
+            transform: rotate(90deg);
+        }
+
+        .modal-hub-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .modal-hub-header h2 {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-hub-header p {
+            font-size: 15px;
+            color: #d0e1fd;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .modal-hub-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        /* 3 DIRECT LINKS IN MODAL */
+        .modal-direct-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-btn-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            padding: 16px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .modal-btn-card:hover {
+            transform: translateX(8px);
+            background: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-btn-card:hover .modal-card-title {
+            color: #001a54;
+        }
+
+        .modal-btn-card:hover .modal-card-sub {
+            color: #445577;
+        }
+
+        .modal-btn-card:hover .modal-card-action {
+            background: #cc0000;
+            color: #ffffff;
+        }
+
+        .modal-card-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .modal-card-icon.phone-bg {
+            background: linear-gradient(135deg, #ff0055, #cc0000);
+            box-shadow: 0 4px 12px rgba(204, 0, 0, 0.4);
+        }
+
+        .modal-card-icon.fb-bg {
+            background: linear-gradient(135deg, #1877f2, #0d5ec4);
+            box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
+        }
+
+        .modal-card-icon.line-bg {
+            background: linear-gradient(135deg, #06c755, #049f43);
+            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.4);
+        }
+
+        .modal-card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            transition: color 0.3s;
+        }
+
+        .modal-card-sub {
+            font-size: 13px;
+            color: #b9d2ff;
+            transition: color 0.3s;
+        }
+
+        .modal-card-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #ffffff;
+            transition: all 0.3s;
+        }
+
+        /* QR CODE DISPLAY BOX */
+        .modal-qr-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            color: #001a54;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .qr-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .qr-tab-btn {
+            background: #f0f4fb;
+            border: 1px solid #c5d7f2;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #002b7f;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .qr-tab-btn.active {
+            background: #002b7f;
+            color: #ffffff;
+            border-color: #002b7f;
+        }
+
+        .qr-img-wrapper {
+            width: 175px;
+            height: 175px;
+            margin: 0 auto 12px;
+            padding: 8px;
+            background: #ffffff;
+            border: 1.5px dashed #002b7f;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #001a54;
+            margin-bottom: 4px;
+        }
+
+        .qr-sublabel {
+            font-size: 12.5px;
+            color: #667799;
+        }
+
+        /* =====================================================
+           RESPONSIVE DESIGN (MEDIA QUERIES)
+        ===================================================== */
+        @media (max-width: 992px) {
+            nav {
+                padding: 0 25px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 14px 0;
+                border-bottom: 1px solid #edf2f9;
+            }
+
+            .nav-links a.nav-btn-contact {
+                margin: 15px auto;
+                width: 80%;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-hub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-modal-content {
+                padding: 35px 20px;
+            }
+
+            .bg-factory-left,
+            .bg-factory-right {
+                opacity: 0.08;
+            }
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        footer {
+            background: linear-gradient(135deg, #001a54, #000d2b);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 3px solid #002b7f;
+            position: relative;
+            z-index: 2;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #a0b4d8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR WITH MOBILE RESPONSIVE HAMBURGER -->
+    <nav>
+        <a href="index.html" class="nav-logo-mobile">
+            <div class="nav-logo-box">TTB</div>
+            <span>BOILER</span>
+        </a>
+
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">HOME</a>
+            <a href="project.html">Project</a>
+            <a href="product.html">Product</a>
+            <a href="service.html" class="active">Service</a>
+            <a href="about.html">About us</a>
+            <a href="javascript:void(0)" onclick="openContactModal()" class="nav-btn-contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- INDUSTRIAL BACKGROUND OVERLAYS -->
+    <div class="bg-factory-left"></div>
+    <div class="bg-factory-right"></div>
+
+    <!-- SERVICE PAGE CONTAINER -->
+    <div class="service-page-container">
+
+        <!-- BRANDING LOGO TOP-LEFT -->
+        <div class="top-left-brand-wrapper">
+            <div class="brand-title-box">
+                <span class="title-ttb">TTB</span>
+                <span class="title-boiler">SERVICES</span>
+            </div>
+            <div class="brand-sub-blue">Comprehensive Boiler Engineering</div>
+            <div class="brand-sub-red">&amp; Plant Maintenance Solutions</div>
+        </div>
+
+        <!-- SERVICES GRID CARDS -->
+        <div class="services-grid">
+
+            <!-- SERVICE 1 -->
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Boiler PM Service">
+                    <div class="service-icon-badge"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Boiler PM &amp; Overhaul Service</h3>
+                    <p class="service-desc">บริการบำรุงรักษาเชิงป้องกัน ล้างตะกรัน แยงทำความสะอาดท่อไฟ และตรวจเช็กสภาพความพร้อมของหม้อต้มไอน้ำประจำรอบ</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> งานล้างตะกรันเคมีและทางกล (Descaling)</li>
+                        <li><i class="fa-solid fa-check"></i> ทำความสะอาดท่อไฟ (Fire Tube Cleaning)</li>
+                        <li><i class="fa-solid fa-check"></i> ตรวจสอบความปลอดภัยและระบบเซฟตี้วาล์ว</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 2 -->
+            <div class="service-card red-theme">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80" alt="Combustion Chamber Repair">
+                    <div class="service-icon-badge"><i class="fa-solid fa-fire-burner"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Combustion Chamber &amp; Refractory</h3>
+                    <p class="service-desc">ออกแบบ ติดตั้ง หล่อและซ่อมแซมปูนทนไฟ อิฐทนไฟ ประตูเตา คอเตา และผนังห้องเผาไหม้ตามหลักวิศวกรรมความร้อน</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> ซ่อมและหล่อคอนกรีตทนไฟห้องเผาไหม้</li>
+                        <li><i class="fa-solid fa-check"></i> ซ่อมแซมเตาเผา Vyncke Stove &amp; Cooling Pipes</li>
+                        <li><i class="fa-solid fa-check"></i> ปรับแต่งระยะหัวเผา Burner Head ทุกชนิด</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Fuel Feeding System">
+                    <div class="service-icon-badge"><i class="fa-solid fa-conveyor-belt"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Fuel Feeding &amp; Grate System</h3>
+                    <p class="service-desc">งานขึ้นรูป ประกอบ และติดตั้งชุดป้อนเชื้อเพลิงชีวมวล ระบบสกรูลำเลียง และตะกรับเตาเผาแบบ Step Grate Structure</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> ผลิตและติดตั้ง Step Grate Structure (Zones 1-4)</li>
+                        <li><i class="fa-solid fa-check"></i> ผลิต Screw Conveyor ลำเลียงเชื้อเพลิง</li>
+                        <li><i class="fa-solid fa-check"></i> ซ่อมแซมปรับปรุงชุดป้อนเชื้อเพลิงชีวมวล</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80" alt="ESP Multicyclone System">
+                    <div class="service-icon-badge"><i class="fa-solid fa-smog"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">ESP &amp; Air Pollution Control</h3>
+                    <p class="service-desc">ติดตั้ง ซ่อมบำรุง และทำความสะอาดระบบดักจับฝุ่นแบบไฟฟ้าสถิต (ESP) และ Multicyclone เพื่อควบคุมมลพิษทางอากาศ</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> PM ESP ประจำปีและปรับตั้งระบบกรองฝุ่น</li>
+                        <li><i class="fa-solid fa-check"></i> ผลิตและติดตั้ง Hopper ESP รับเถ้า</li>
+                        <li><i class="fa-solid fa-check"></i> เปลี่ยนแผ่น Discharge &amp; Collecting Electrodes</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card red-theme">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Piping and Insulation">
+                    <div class="service-icon-badge"><i class="fa-solid fa-shield-virus"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Piping &amp; Thermal Insulation</h3>
+                    <p class="service-desc">งานเดินท่อไอน้ำแรงดันสูง ท่อน้ำร้อน และบริการหุ้มฉนวนกันความร้อน (Cladding) เพื่อลดการสูญเสียพลังงานความร้อน</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> หุ้มฉนวนท่อไอน้ำ ท่อน้ำร้อน และตัวหม้อต้ม</li>
+                        <li><i class="fa-solid fa-check"></i> ติดตั้งแผ่นหุ้มและฝาครอบฉนวนอลูมิเนียม</li>
+                        <li><i class="fa-solid fa-check"></i> งานซ่อมเชื่อมท่อแรงดันสูงรั่วซึม</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="service-card">
+                <div class="service-img-box">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Boiler Automation PLC">
+                    <div class="service-icon-badge"><i class="fa-solid fa-microchip"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Boiler Automation &amp; Control (PLC)</h3>
+                    <p class="service-desc">อัปเกรดตู้ควบคุมระบบหม้อต้มสู่ระบบอัตโนมัติ ติดตั้งจอสัมผัส HMI และระบบเซนเซอร์ตรวจวัดแรงดัน/อุณหภูมิแบบเรียลไทม์</p>
+                    <ul class="service-features-list">
+                        <li><i class="fa-solid fa-check"></i> อัปเกรดตู้คอนโทรล PLC &amp; Touchscreen HMI</li>
+                        <li><i class="fa-solid fa-check"></i> ตรวจวัดแรงดัน ระดับน้ำ และอุณหภูมิแม่นยำ</li>
+                        <li><i class="fa-solid fa-check"></i> วางระบบ Safety Interlock ตัดการทำงานฉุกเฉิน</li>
+                    </ul>
+                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- WORKFLOW PROCESS SECTION -->
+        <section class="workflow-section">
+            <div class="workflow-header">
+                <h2>OUR WORK PROCESS</h2>
+                <p>กระบวนการทำงานมาตรฐานวิศวกรรม ควบคุมทุกขั้นตอนเพื่อความปลอดภัยสูงสุด</p>
+            </div>
+
+            <div class="workflow-grid">
+                <div class="workflow-step">
+                    <div class="step-num">01</div>
+                    <h3>Survey &amp; Consult</h3>
+                    <p>เข้าสำรวจหน้างาน ประเมินสภาพเครื่องจักร และให้คำปรึกษาทางวิศวกรรม</p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-num">02</div>
+                    <h3>Engineering Plan</h3>
+                    <p>ออกแบบ วางแผนขั้นตอนการทำงาน และคัดสรรวัสดุตามมาตรฐานอุตสาหกรรม</p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-num">03</div>
+                    <h3>Execution</h3>
+                    <p>ดำเนินการติดตั้ง ซ่อมแซม โดยทีมวิศวกรและช่างเทคนิคผู้เชี่ยวชาญเฉพาะทาง</p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-num">04</div>
+                    <h3>Testing &amp; Handover</h3>
+                    <p>ทดสอบแรงดัน การเผาไหม้ ตรวจเช็กระบบความปลอดภัย และส่งมอบงานสมบูรณ์</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM CTA BANNER -->
+        <div class="service-cta-banner">
+            <h2>ต้องการคำปรึกษาหรือประเมินงานซ่อมบำรุง Boiler?</h2>
+            <p>ทีมวิศวกรผู้เชี่ยวชาญ TTB Boiler Engineering พร้อมเข้าดูแลและประเมินหน้างานโรงงานของท่านอย่างมืออาชีพ</p>
+            <button onclick="openContactModal()" class="cta-btn-call">
+                <i class="fa-solid fa-phone"></i> ติดต่อเราทันที
+            </button>
+        </div>
+
+    </div>
+
+    <!-- POPUP MODAL CONTACT HUB -->
+    <div class="contact-modal-overlay" id="contactModal">
+        <div class="contact-modal-content">
+            <!-- ปุ่มปิด X -->
+            <span class="contact-modal-close" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></span>
+
+            <div class="modal-hub-header">
+                <h2>ติดต่อเราทันที (Contact Us)</h2>
+                <p>พร้อมให้คำปรึกษาและเข้าประเมินหน้างานหม้อต้มไอน้ำโดยทีมวิศวกรผู้เชี่ยวชาญ</p>
+            </div>
+
+            <div class="modal-hub-grid">
+                <!-- 3 CLICKABLE DIRECT CARDS -->
+                <div class="modal-direct-links">
+                    
+                    <!-- 1. PHONE DIRECT CALL -->
+                    <a href="tel:0618087732" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon phone-bg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="modal-card-title">โทร 061-8087732</div>
+                                <div class="modal-card-sub">กดเพื่อโทรออกติดต่อทีมงานทันที</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-arrow-right"></i></div>
+                    </a>
+
+                    <!-- 2. FACEBOOK PAGE LINK (อัปเดตลิงก์จริง) -->
+                    <a href="https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/#" target="_blank" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon fb-bg">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </div>
+                            <div>
+                                <div class="modal-card-title">FB: วิศวกรรม ทีทีบี บอยเลอร์</div>
+                                <div class="modal-card-sub">คลิกเพื่อไปยังเพจ Facebook ของเรา</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                    </a>
+
+                    <!-- 3. LINE DIRECT LINK -->
+                    <a href="https://line.me/R/ti/p/~ttb.boilereng" target="_blank" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon line-bg">
+                                <i class="fa-brands fa-line"></i>
+                            </div>
+                            <div>
+                                <div class="modal-card-title">Line : ttb.boilereng</div>
+                                <div class="modal-card-sub">คลิกเพื่อเปิดแอป LINE และเพิ่มเพื่อน</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                    </a>
+
+                </div>
+
+                <!-- QR CODE DISPLAY -->
+                <div class="modal-qr-box">
+                    <div class="qr-tabs">
+                        <button class="qr-tab-btn active" onclick="switchQR('line')"><i class="fa-brands fa-line"></i> LINE QR</button>
+                        <button class="qr-tab-btn" onclick="switchQR('fb')"><i class="fa-brands fa-facebook"></i> FB QR</button>
+                    </div>
+                    <div class="qr-img-wrapper">
+                        <img id="qrImageDisplay" 
+                             src="img/QRL" 
+                             alt="Scan QR Code"
+                             onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://line.me/R/ti/p/~ttb.boilereng';">
+                    </div>
+                    <div class="qr-label" id="qrLabelText">สแกน QR Code เพื่อแอด LINE</div>
+                    <div class="qr-sublabel" id="qrSubText">LINE ID: ttb.boilereng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 TTB Boiler Engineering Co., Ltd. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR MODAL & QR SWITCH -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('show');
+        }
+
+        // เปิด Pop-up
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        // ปิด Pop-up
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // ปิดเมื่อคลิกนอกกล่อง Modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeContactModal();
+            }
+        }
+
+        // สลับแสดงผล QR Code ระหว่าง LINE และ Facebook
+        function switchQR(type) {
+            const tabBtns = document.querySelectorAll('.qr-tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+
+            const qrImg = document.getElementById('qrImageDisplay');
+            const qrLabel = document.getElementById('qrLabelText');
+            const qrSub = document.getElementById('qrSubText');
+
+            if (type === 'line') {
+                tabBtns[0].classList.add('active');
+                qrImg.src = "img/QRL";
+                qrLabel.innerText = "สแกน QR Code เพื่อแอด LINE";
+                qrSub.innerText = "LINE ID: ttb.boilereng";
+            } else if (type === 'fb') {
+                tabBtns[1].classList.add('active');
+                // หากคุณมีไฟล์ QR ของ Facebook ในเครื่อง เช่น 'img/QRFB' สามารถเปลี่ยนตรงนี้ได้เช่นกันครับ
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/";
+                qrLabel.innerText = "สแกน QR Code ไปยังเพจ Facebook";
+                qrSub.innerText = "วิศวกรรม ทีทีบี บอยเลอร์";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
