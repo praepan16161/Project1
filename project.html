@@ -4,17 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects & Services - TTB Boiler Engineering</title>
+    <title>Projects &amp; Services - TTB Boiler Engineering</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* =====================================================
-           RESET & INDUSTRIAL GREY BACKDROP WITH PLANT SILHOUETTE
-        ===================================================== */
         * {
             margin: 0;
             padding: 0;
@@ -65,9 +62,7 @@
             filter: grayscale(80%) contrast(110%);
         }
 
-        /* =====================================================
-           NAVBAR (RESPONSIVE)
-        ===================================================== */
+        /* NAVBAR (MATCHING INDEX) */
         nav {
             height: 85px;
             background: rgba(255, 255, 255, 0.98);
@@ -79,34 +74,40 @@
             top: 0;
             left: 0;
             width: 100%;
-            z-index: 9999;
+            z-index: 99999;
             box-shadow: 0 4px 20px rgba(0, 43, 127, 0.08);
             backdrop-filter: blur(10px);
         }
 
-        .nav-logo-mobile {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 20px;
-            color: #001a54;
-            text-decoration: none;
+        .nav-logo {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
         }
 
         .nav-logo-box {
-            width: 38px;
-            height: 38px;
+            width: 44px;
+            height: 44px;
             background: linear-gradient(135deg, #002b7f, #001a54);
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 15px;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 43, 127, 0.25);
+        }
+
+        .nav-logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            color: #001a54;
         }
 
         .nav-links {
@@ -127,6 +128,8 @@
             padding: 10px 0;
             text-transform: uppercase;
             transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
         }
 
         .nav-links a::after {
@@ -158,7 +161,6 @@
             padding: 10px 24px;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0, 43, 127, 0.25);
-            cursor: pointer;
         }
 
         .nav-links a.nav-btn-contact::after {
@@ -180,9 +182,7 @@
             cursor: pointer;
         }
 
-        /* =====================================================
-           PROJECT PAGE CONTAINER & BRAND LOGO
-        ===================================================== */
+        /* PROJECT PAGE CONTAINER & BRAND LOGO */
         .project-page-container {
             max-width: 1120px;
             margin: 105px auto 90px;
@@ -269,9 +269,7 @@
             text-transform: uppercase;
         }
 
-        /* =====================================================
-           HORIZONTAL SERVICE / PROJECT ROWS
-        ===================================================== */
+        /* HORIZONTAL SERVICE / PROJECT ROWS */
         .service-rows-wrapper {
             display: flex;
             flex-direction: column;
@@ -418,16 +416,11 @@
             background: #cc0000;
         }
 
-        /* =====================================================
-           MODAL POPUP LIGHTBOX (PROJECTS)
-        ===================================================== */
+        /* PROJECT MODAL */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(0, 13, 43, 0.78);
             backdrop-filter: blur(6px);
             z-index: 10000;
@@ -502,7 +495,6 @@
             text-decoration: none;
             display: block;
             transition: all 0.25s ease;
-            position: relative;
         }
 
         .modal-project-item:hover {
@@ -525,11 +517,6 @@
         .modal-project-item h4 i {
             font-size: 14px;
             color: #cc0000;
-            transition: transform 0.2s ease;
-        }
-
-        .modal-project-item:hover h4 i {
-            transform: translateX(4px);
         }
 
         .modal-project-item p {
@@ -552,9 +539,7 @@
             font-weight: 600;
         }
 
-        /* =====================================================
-           POPUP MODAL CONTACT HUB
-        ===================================================== */
+        /* CONTACT MODAL (MATCHING INDEX) */
         .contact-modal-overlay {
             display: none;
             position: fixed;
@@ -568,7 +553,7 @@
         }
 
         .contact-modal-overlay.show {
-            display: flex !important;
+            display: flex;
         }
 
         .contact-modal-card {
@@ -582,8 +567,6 @@
             color: #ffffff;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
             animation: modalPop 0.22s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
         }
 
         @keyframes modalPop {
@@ -783,18 +766,9 @@
             color: #64748b;
         }
 
-        /* =====================================================
-           RESPONSIVE DESIGN (MEDIA QUERIES)
-        ===================================================== */
         @media (max-width: 992px) {
-            nav {
-                padding: 0 25px;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
+            nav { padding: 0 25px; }
+            .mobile-menu-btn { display: block; }
             .nav-links {
                 position: absolute;
                 top: 85px;
@@ -806,78 +780,44 @@
                 padding: 10px 0;
                 box-shadow: 0 10px 20px rgba(0,0,0,0.1);
                 display: none;
+                z-index: 99999;
             }
-
-            .nav-links.show {
-                display: flex;
-            }
-
+            .nav-links.show { display: flex; }
             .nav-links a {
                 width: 100%;
                 text-align: center;
                 padding: 14px 0;
                 border-bottom: 1px solid #edf2f9;
             }
-
-            .nav-links a.nav-btn-contact {
-                margin: 15px auto;
-                width: 80%;
-            }
-
-            .service-row-card {
-                grid-template-columns: 1fr;
-            }
-
-            .row-col-image {
-                clip-path: none;
-                height: 180px;
-            }
-
-            .row-col-details {
-                border-left: none;
-                border-top: 1px solid #edf2f9;
-            }
-
-            .contact-modal-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-modal-card {
-                padding: 28px 20px;
-            }
-
-            .bg-factory-chimney-left,
-            .bg-boiler-plant-right {
-                opacity: 0.08;
-            }
+            .nav-links a.nav-btn-contact { margin: 15px auto; width: 80%; }
+            .service-row-card { grid-template-columns: 1fr; }
+            .row-col-image { clip-path: none; height: 180px; }
+            .row-col-details { border-left: none; border-top: 1px solid #edf2f9; }
+            .contact-modal-grid { grid-template-columns: 1fr; }
+            .contact-modal-card { padding: 28px 20px; }
+            .bg-factory-chimney-left, .bg-boiler-plant-right { opacity: 0.08; }
         }
 
-        /* =====================================================
-           FOOTER
-        ===================================================== */
         footer {
             background: linear-gradient(135deg, #001a54, #000d2b);
             color: #ffffff;
-            padding: 30px 20px;
+            padding: 25px 20px;
             text-align: center;
             border-top: 3px solid #002b7f;
             position: relative;
-            z-index: 2;
+            z-index: 10;
         }
 
-        footer p {
-            font-size: 13px;
-            color: #a0b4d8;
-        }
+        footer p { font-size: 13px; color: #a0b4d8; }
     </style>
 </head>
 
 <body>
 
     <nav>
-        <a href="index.html" class="nav-logo-mobile">
+        <a href="index.html" class="nav-logo">
             <div class="nav-logo-box">TTB</div>
-            <span>BOILER</span>
+            <span class="nav-logo-text">BOILER</span>
         </a>
 
         <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Navigation">
@@ -890,7 +830,7 @@
             <a href="product.html">Product</a>
             <a href="service.html">Service</a>
             <a href="about.html">About us</a>
-            <a href="javascript:void(0)" onclick="openContactModal(); return false;" class="nav-btn-contact">Contact</a>
+            <a href="javascript:void(0)" onclick="openContactModal()" class="nav-btn-contact">Contact</a>
         </div>
     </nav>
 
@@ -1157,8 +1097,8 @@
         </div>
     </div>
 
-    <!-- CONTACT MODAL -->
-    <div class="contact-modal-overlay" id="contactModal" onclick="handleContactBackdrop(event)">
+    <!-- CONTACT MODAL (MATCHING INDEX) -->
+    <div class="contact-modal-overlay" id="contactModal" onclick="handleModalBackdrop(event)">
         <div class="contact-modal-card">
             <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="ปิดหน้าต่าง">
                 <i class="fa-solid fa-xmark"></i>
@@ -1278,7 +1218,7 @@
             document.getElementById('contactModal').classList.remove('show');
         }
 
-        function handleContactBackdrop(event) {
+        function handleModalBackdrop(event) {
             if (event.target.id === 'contactModal') {
                 closeContactModal();
             }
