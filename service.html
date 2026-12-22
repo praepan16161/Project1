@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services - TTB Boiler Engineering</title>
 
-    <!-- Google Fonts (เพิ่มฟอนต์ Prompt สำหรับภาษาไทยที่สวยงามลงตัว) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
@@ -23,10 +23,9 @@
         }
 
         body {
-            /* เปลี่ยนฟอนต์หลักเป็น Prompt เพื่อความสวยงามของภาษาไทย */
             font-family: "Prompt", sans-serif;
             background-color: #e6ecf5;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(0, 26, 84, 0.05) 1.5px, transparent 1.5px),
                 linear-gradient(90deg, rgba(0, 26, 84, 0.05) 1.5px, transparent 1.5px),
                 radial-gradient(circle at 15% 15%, rgba(204, 0, 0, 0.08) 0%, transparent 40%),
@@ -547,272 +546,243 @@
         }
 
         /* =====================================================
-           POPUP MODAL CONTACT HUB
+           POPUP MODAL CONTACT HUB (MATCHING SCREENSHOT)
         ===================================================== */
         .contact-modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 15, 45, 0.82);
-            backdrop-filter: blur(8px);
+            inset: 0;
+            background: rgba(3, 14, 38, 0.72);
+            backdrop-filter: blur(5px);
             z-index: 100000;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
 
-        .contact-modal-content {
-            background: linear-gradient(135deg, #001744 0%, #002878 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
+        .contact-modal-overlay.show {
+            display: flex;
+        }
+
+        .contact-modal-card {
             width: 100%;
-            max-width: 980px;
-            padding: 45px 40px;
+            max-width: 920px;
+            background: linear-gradient(180deg, #072872 0%, #041d57 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 36px 34px 38px;
             position: relative;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
             color: #ffffff;
-            animation: modalFadeIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+            animation: modalPop 0.22s ease-out;
             max-height: 90vh;
             overflow-y: auto;
         }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.95) translateY(20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .contact-modal-close {
             position: absolute;
             top: 20px;
-            right: 24px;
-            font-size: 24px;
-            color: rgba(255, 255, 255, 0.7);
-            cursor: pointer;
-            transition: all 0.2s;
-            width: 38px;
-            height: 38px;
+            right: 22px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.1);
+            transition: background 0.2s ease;
         }
 
         .contact-modal-close:hover {
-            color: #ffffff;
-            background: #cc0000;
-            transform: rotate(90deg);
+            background: #d62828;
         }
 
-        .modal-hub-header {
+        .contact-modal-header {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 28px;
         }
 
-        .modal-hub-header h2 {
+        .contact-modal-header h2 {
             font-family: 'Prompt', sans-serif;
-            font-size: clamp(26px, 3.5vw, 36px);
+            font-size: clamp(24px, 3vw, 32px);
             font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
+            margin-bottom: 6px;
         }
 
-        .modal-hub-header p {
-            font-size: 15px;
-            color: #d0e1fd;
-            max-width: 650px;
-            margin: 0 auto;
+        .contact-modal-header p {
+            font-size: 13.5px;
+            color: #bfd2f5;
+            font-weight: 300;
         }
 
-        .modal-hub-grid {
+        .contact-modal-grid {
             display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 30px;
-            align-items: center;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 20px;
+            align-items: stretch;
         }
 
-        /* 3 DIRECT LINKS IN MODAL */
-        .modal-direct-links {
+        .contact-links-col {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
-        .modal-btn-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid rgba(255, 255, 255, 0.22);
-            backdrop-filter: blur(8px);
-            padding: 16px 20px;
-            border-radius: 14px;
-            text-decoration: none;
+        .contact-row-btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             color: #ffffff;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: "Prompt", sans-serif;
+            transition: all 0.2s ease;
         }
 
-        .modal-btn-card:hover {
-            transform: translateX(8px);
-            background: #ffffff;
-            border-color: #ffffff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        .contact-row-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateX(3px);
         }
 
-        .modal-btn-card:hover .modal-card-title {
-            color: #001a54;
-        }
-
-        .modal-btn-card:hover .modal-card-sub {
-            color: #445577;
-        }
-
-        .modal-btn-card:hover .modal-card-action {
-            background: #cc0000;
-            color: #ffffff;
-        }
-
-        .modal-card-left {
+        .contact-row-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
-        .modal-card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
+        .contact-row-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 18px;
             color: #ffffff;
             flex-shrink: 0;
         }
 
-        .modal-card-icon.phone-bg {
-            background: linear-gradient(135deg, #ff0055, #cc0000);
-            box-shadow: 0 4px 12px rgba(204, 0, 0, 0.4);
-        }
+        .icon-phone { background: #e11d48; }
+        .icon-fb    { background: #1877f2; }
+        .icon-line  { background: #06c755; }
 
-        .modal-card-icon.fb-bg {
-            background: linear-gradient(135deg, #1877f2, #0d5ec4);
-            box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
-        }
-
-        .modal-card-icon.line-bg {
-            background: linear-gradient(135deg, #06c755, #049f43);
-            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.4);
-        }
-
-        .modal-card-title {
-            font-size: 17px;
+        .contact-row-title {
+            font-size: 15px;
             font-weight: 700;
-            color: #ffffff;
-            line-height: 1.2;
-            transition: color 0.3s;
+            line-height: 1.25;
         }
 
-        .modal-card-sub {
-            font-size: 13px;
-            color: #b9d2ff;
-            transition: color 0.3s;
+        .contact-row-sub {
+            font-size: 12px;
+            color: #c5d6f5;
+            font-weight: 300;
         }
 
-        .modal-card-action {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
+        .contact-row-arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
-            color: #ffffff;
-            transition: all 0.3s;
+            font-size: 13px;
+            color: #dbe7ff;
+            flex-shrink: 0;
         }
 
-        /* QR CODE DISPLAY BOX */
-        .modal-qr-box {
+        .contact-qr-panel {
             background: #ffffff;
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-            color: #001a54;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-
-        .qr-tabs {
+            border-radius: 14px;
+            padding: 18px 18px 16px;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
+            text-align: center;
+            color: #0b2252;
         }
 
-        .qr-tab-btn {
-            background: #f0f4fb;
-            border: 1px solid #c5d7f2;
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-size: 12.5px;
+        .contact-qr-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .contact-qr-tab {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: "Prompt", sans-serif;
+            font-size: 11.5px;
             font-weight: 600;
-            color: #002b7f;
+            padding: 4px 11px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .qr-tab-btn.active {
-            background: #002b7f;
+        .contact-qr-tab.active {
+            background: #0b2c78;
             color: #ffffff;
-            border-color: #002b7f;
+            border-color: #0b2c78;
         }
 
-        .qr-img-wrapper {
-            width: 175px;
-            height: 175px;
-            margin: 0 auto 12px;
+        .contact-qr-box {
+            width: 158px;
+            height: 158px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
             padding: 8px;
             background: #ffffff;
-            border: 1.5px dashed #002b7f;
-            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+            margin-bottom: 10px;
         }
 
-        .qr-img-wrapper img {
+        .contact-qr-box img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
 
-        .qr-label {
-            font-size: 15px;
+        .contact-qr-title {
+            font-size: 12.5px;
             font-weight: 700;
-            color: #001a54;
-            margin-bottom: 4px;
+            color: #0f172a;
+            margin-bottom: 2px;
         }
 
-        .qr-sublabel {
-            font-size: 12.5px;
-            color: #667799;
+        .contact-qr-id {
+            font-size: 11px;
+            color: #64748b;
         }
 
         /* =====================================================
-           RESPONSIVE DESIGN (MEDIA QUERIES)
+           RESPONSIVE DESIGN
         ===================================================== */
         @media (max-width: 992px) {
-            nav {
-                padding: 0 25px;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
+            nav { padding: 0 25px; }
+            .mobile-menu-btn { display: block; }
             .nav-links {
                 position: absolute;
                 top: 85px;
@@ -825,43 +795,17 @@
                 box-shadow: 0 10px 20px rgba(0,0,0,0.1);
                 display: none;
             }
-
-            .nav-links.show {
-                display: flex;
-            }
-
+            .nav-links.show { display: flex; }
             .nav-links a {
                 width: 100%;
                 text-align: center;
                 padding: 14px 0;
                 border-bottom: 1px solid #edf2f9;
             }
-
-            .nav-links a.nav-btn-contact {
-                margin: 15px auto;
-                width: 80%;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .workflow-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-hub-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-modal-content {
-                padding: 35px 20px;
-            }
-
-            .bg-factory-left,
-            .bg-factory-right {
-                opacity: 0.08;
-            }
+            .nav-links a.nav-btn-contact { margin: 15px auto; width: 80%; }
+            .services-grid, .workflow-grid, .contact-modal-grid { grid-template-columns: 1fr; }
+            .contact-modal-card { padding: 28px 20px; }
+            .bg-factory-left, .bg-factory-right { opacity: 0.08; }
         }
 
         /* =====================================================
@@ -877,16 +821,13 @@
             z-index: 2;
         }
 
-        footer p {
-            font-size: 13px;
-            color: #a0b4d8;
-        }
+        footer p { font-size: 13px; color: #a0b4d8; }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR WITH MOBILE RESPONSIVE HAMBURGER -->
+    <!-- NAVBAR -->
     <nav>
         <a href="index.html" class="nav-logo-mobile">
             <div class="nav-logo-box">TTB</div>
@@ -903,7 +844,7 @@
             <a href="product.html">Product</a>
             <a href="service.html" class="active">Service</a>
             <a href="about.html">About us</a>
-            <a href="javascript:void(0)" onclick="openContactModal()" class="nav-btn-contact">Contact</a>
+            <a href="javascript:void(0)" onclick="openContactModal(); return false;" class="nav-btn-contact">Contact</a>
         </div>
     </nav>
 
@@ -992,44 +933,8 @@
                     <p class="service-desc">ติดตั้ง ซ่อมบำรุง และทำความสะอาดระบบดักจับฝุ่นแบบไฟฟ้าสถิต (ESP) และ Multicyclone เพื่อควบคุมมลพิษทางอากาศ</p>
                     <ul class="service-features-list">
                         <li><i class="fa-solid fa-check"></i> PM ESP ประจำปีและปรับตั้งระบบกรองฝุ่น</li>
-                        <li><i class="fa-solid fa-check"></i> ผลิตและติดตั้ง Hopper ESP รับเถ้า</li>
-                        <li><i class="fa-solid fa-check"></i> เปลี่ยนแผ่น Discharge &amp; Collecting Electrodes</li>
-                    </ul>
-                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
-                </div>
-            </div>
-
-            <!-- SERVICE 5 -->
-            <div class="service-card red-theme">
-                <div class="service-img-box">
-                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Piping and Insulation">
-                    <div class="service-icon-badge"><i class="fa-solid fa-shield-virus"></i></div>
-                </div>
-                <div class="service-content">
-                    <h3 class="service-title">Piping &amp; Thermal Insulation</h3>
-                    <p class="service-desc">งานเดินท่อไอน้ำแรงดันสูง ท่อน้ำร้อน และบริการหุ้มฉนวนกันความร้อน (Cladding) เพื่อลดการสูญเสียพลังงานความร้อน</p>
-                    <ul class="service-features-list">
-                        <li><i class="fa-solid fa-check"></i> หุ้มฉนวนท่อไอน้ำ ท่อน้ำร้อน และตัวหม้อต้ม</li>
-                        <li><i class="fa-solid fa-check"></i> ติดตั้งแผ่นหุ้มและฝาครอบฉนวนอลูมิเนียม</li>
-                        <li><i class="fa-solid fa-check"></i> งานซ่อมเชื่อมท่อแรงดันสูงรั่วซึม</li>
-                    </ul>
-                    <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
-                </div>
-            </div>
-
-            <!-- SERVICE 6 -->
-            <div class="service-card">
-                <div class="service-img-box">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Boiler Automation PLC">
-                    <div class="service-icon-badge"><i class="fa-solid fa-microchip"></i></div>
-                </div>
-                <div class="service-content">
-                    <h3 class="service-title">Boiler Automation &amp; Control (PLC)</h3>
-                    <p class="service-desc">อัปเกรดตู้ควบคุมระบบหม้อต้มสู่ระบบอัตโนมัติ ติดตั้งจอสัมผัส HMI และระบบเซนเซอร์ตรวจวัดแรงดัน/อุณหภูมิแบบเรียลไทม์</p>
-                    <ul class="service-features-list">
-                        <li><i class="fa-solid fa-check"></i> อัปเกรดตู้คอนโทรล PLC &amp; Touchscreen HMI</li>
-                        <li><i class="fa-solid fa-check"></i> ตรวจวัดแรงดัน ระดับน้ำ และอุณหภูมิแม่นยำ</li>
-                        <li><i class="fa-solid fa-check"></i> วางระบบ Safety Interlock ตัดการทำงานฉุกเฉิน</li>
+                        <li><i class="fa-solid fa-check"></i> ตรวจสอบและซ่อมแซมชุด Multicyclone / Dust Collector</li>
+                        <li><i class="fa-solid fa-check"></i> ตรวจวัดประสิทธิภาพและรายงานสภาพระบบ</li>
                     </ul>
                     <a href="service-boiler-pm.html" class="service-btn-detail"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดบริการ</a>
                 </div>
@@ -1037,124 +942,113 @@
 
         </div>
 
-        <!-- WORKFLOW PROCESS SECTION -->
+        <!-- WORKFLOW PROCESS -->
         <section class="workflow-section">
             <div class="workflow-header">
-                <h2>OUR WORK PROCESS</h2>
-                <p>กระบวนการทำงานมาตรฐานวิศวกรรม ควบคุมทุกขั้นตอนเพื่อความปลอดภัยสูงสุด</p>
+                <h2>ขั้นตอนการทำงาน</h2>
+                <p>มาตรฐานการให้บริการตั้งแต่สำรวจหน้างานจนถึงส่งมอบและติดตามผล</p>
             </div>
-
             <div class="workflow-grid">
                 <div class="workflow-step">
-                    <div class="step-num">01</div>
-                    <h3>Survey &amp; Consult</h3>
-                    <p>เข้าสำรวจหน้างาน ประเมินสภาพเครื่องจักร และให้คำปรึกษาทางวิศวกรรม</p>
+                    <div class="step-num">1</div>
+                    <h3>สำรวจและประเมิน</h3>
+                    <p>เข้าตรวจสอบหน้างาน วิเคราะห์อาการและขอบเขตงาน (BOQ)</p>
                 </div>
-
                 <div class="workflow-step">
-                    <div class="step-num">02</div>
-                    <h3>Engineering Plan</h3>
-                    <p>ออกแบบ วางแผนขั้นตอนการทำงาน และคัดสรรวัสดุตามมาตรฐานอุตสาหกรรม</p>
+                    <div class="step-num">2</div>
+                    <h3>วางแผนและเสนอราคา</h3>
+                    <p>กำหนดตาราง Shutdown วัสดุ และแผนความปลอดภัย</p>
                 </div>
-
                 <div class="workflow-step">
-                    <div class="step-num">03</div>
-                    <h3>Execution</h3>
-                    <p>ดำเนินการติดตั้ง ซ่อมแซม โดยทีมวิศวกรและช่างเทคนิคผู้เชี่ยวชาญเฉพาะทาง</p>
+                    <div class="step-num">3</div>
+                    <h3>ดำเนินการหน้างาน</h3>
+                    <p>ซ่อมบำรุง ติดตั้ง และทดสอบระบบโดยทีมช่างเฉพาะทาง</p>
                 </div>
-
                 <div class="workflow-step">
-                    <div class="step-num">04</div>
-                    <h3>Testing &amp; Handover</h3>
-                    <p>ทดสอบแรงดัน การเผาไหม้ ตรวจเช็กระบบความปลอดภัย และส่งมอบงานสมบูรณ์</p>
+                    <div class="step-num">4</div>
+                    <h3>ตรวจรับและดูแลหลังการขาย</h3>
+                    <p>ส่งมอบรายงานผล พร้อมคำแนะนำการเดินเครื่องต่อเนื่อง</p>
                 </div>
             </div>
         </section>
 
         <!-- BOTTOM CTA BANNER -->
-        <div class="service-cta-banner">
-            <h2>ต้องการคำปรึกษาหรือประเมินงานซ่อมบำรุง Boiler?</h2>
-            <p>ทีมวิศวกรผู้เชี่ยวชาญ TTB Boiler Engineering พร้อมเข้าดูแลและประเมินหน้างานโรงงานของท่านอย่างมืออาชีพ</p>
-            <button onclick="openContactModal()" class="cta-btn-call">
-                <i class="fa-solid fa-phone"></i> ติดต่อเราทันที
+        <section class="service-cta-banner">
+            <h2>ต้องการประเมินงานซ่อมบำรุงหรือติดตั้ง Boiler?</h2>
+            <p>ติดต่อทีมวิศวกร TTB Boiler Engineering เพื่อขอคำปรึกษา นัดสำรวจหน้างาน หรือขอใบเสนอราคา</p>
+            <button type="button" class="cta-btn-call" onclick="openContactModal()">
+                <i class="fa-solid fa-phone-volume"></i> ติดต่อทีมงานทันที
             </button>
-        </div>
+        </section>
 
     </div>
 
-    <!-- POPUP MODAL CONTACT HUB -->
-    <div class="contact-modal-overlay" id="contactModal">
-        <div class="contact-modal-content">
-            <!-- ปุ่มปิด X -->
-            <span class="contact-modal-close" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></span>
+    <!-- CONTACT MODAL (MATCHING SCREENSHOT) -->
+    <div class="contact-modal-overlay" id="contactModal" onclick="handleModalBackdrop(event)">
+        <div class="contact-modal-card">
+            <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="ปิดหน้าต่าง">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-            <div class="modal-hub-header">
+            <div class="contact-modal-header">
                 <h2>ติดต่อเราทันที (Contact Us)</h2>
                 <p>พร้อมให้คำปรึกษาและเข้าประเมินหน้างานหม้อต้มไอน้ำโดยทีมวิศวกรผู้เชี่ยวชาญ</p>
             </div>
 
-            <div class="modal-hub-grid">
-                <!-- 3 CLICKABLE DIRECT CARDS -->
-                <div class="modal-direct-links">
-                    
-                    <!-- 1. PHONE DIRECT CALL -->
-                    <a href="tel:0618087732" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon phone-bg">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
+            <div class="contact-modal-grid">
+                <div class="contact-links-col">
+                    <a href="tel:0618087732" class="contact-row-btn">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-phone"><i class="fa-solid fa-phone"></i></div>
                             <div>
-                                <div class="modal-card-title">โทร 061-8087732</div>
-                                <div class="modal-card-sub">กดเพื่อโทรออกติดต่อทีมงานทันที</div>
+                                <div class="contact-row-title">โทร 061-8087732</div>
+                                <div class="contact-row-sub">กดเพื่อโทรออกติดต่อทีมงานทันที</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-right"></i></div>
                     </a>
 
-                    <!-- 2. FACEBOOK PAGE LINK (อัปเดตลิงก์จริง) -->
-                    <a href="https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/#" target="_blank" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon fb-bg">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </div>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="contact-row-btn" onclick="switchContactQr('fb')">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-fb"><i class="fa-brands fa-facebook-f"></i></div>
                             <div>
-                                <div class="modal-card-title">FB: วิศวกรรม ทีทีบี บอยเลอร์</div>
-                                <div class="modal-card-sub">คลิกเพื่อไปยังเพจ Facebook ของเรา</div>
+                                <div class="contact-row-title">FB: วิศวกรรม ทีทีบี บอยเลอร์</div>
+                                <div class="contact-row-sub">คลิกเพื่อไปยังเพจ Facebook ของเรา</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                     </a>
 
-                    <!-- 3. LINE DIRECT LINK -->
-                    <a href="https://line.me/R/ti/p/~ttb.boilereng" target="_blank" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon line-bg">
-                                <i class="fa-brands fa-line"></i>
-                            </div>
+                    <a href="https://line.me/ti/p/~ttb.boilereng" target="_blank" rel="noopener noreferrer" class="contact-row-btn" onclick="switchContactQr('line')">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-line"><i class="fa-brands fa-line"></i></div>
                             <div>
-                                <div class="modal-card-title">Line : ttb.boilereng</div>
-                                <div class="modal-card-sub">คลิกเพื่อเปิดแอป LINE และเพิ่มเพื่อน</div>
+                                <div class="contact-row-title">Line : ttb.boilereng</div>
+                                <div class="contact-row-sub">คลิกเพื่อเปิดแอป LINE และเพิ่มเพื่อน</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                     </a>
-
                 </div>
 
-                <!-- QR CODE DISPLAY -->
-                <div class="modal-qr-box">
-                    <div class="qr-tabs">
-                        <button class="qr-tab-btn active" onclick="switchQR('line')"><i class="fa-brands fa-line"></i> LINE QR</button>
-                        <button class="qr-tab-btn" onclick="switchQR('fb')"><i class="fa-brands fa-facebook"></i> FB QR</button>
+                <div class="contact-qr-panel">
+                    <div class="contact-qr-tabs">
+                        <button type="button" class="contact-qr-tab active" id="btnQrLine" onclick="switchContactQr('line')">
+                            <i class="fa-brands fa-line"></i> LINE QR
+                        </button>
+                        <button type="button" class="contact-qr-tab" id="btnQrFb" onclick="switchContactQr('fb')">
+                            <i class="fa-brands fa-facebook"></i> FB QR
+                        </button>
                     </div>
-                    <div class="qr-img-wrapper">
-                        <img id="qrImageDisplay" 
-                             src="img/QRL" 
-                             alt="Scan QR Code"
-                             onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://line.me/R/ti/p/~ttb.boilereng';">
+
+                    <div class="contact-qr-box">
+                        <img id="contactQrImg"
+                             src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~ttb.boilereng"
+                             alt="QR Code ติดต่อ TTB Boiler Engineering">
                     </div>
-                    <div class="qr-label" id="qrLabelText">สแกน QR Code เพื่อแอด LINE</div>
-                    <div class="qr-sublabel" id="qrSubText">LINE ID: ttb.boilereng</div>
+
+                    <div class="contact-qr-title" id="contactQrTitle">สแกน QR Code เพื่อแอด LINE</div>
+                    <div class="contact-qr-id" id="contactQrId">LINE ID: ttb.boilereng</div>
                 </div>
             </div>
         </div>
@@ -1165,53 +1059,53 @@
         <p>&copy; 2026 TTB Boiler Engineering Co., Ltd. All Rights Reserved.</p>
     </footer>
 
-    <!-- JAVASCRIPT FOR MODAL & QR SWITCH -->
     <script>
         function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('show');
+            document.getElementById('navLinks').classList.toggle('show');
         }
 
-        // เปิด Pop-up
         function openContactModal() {
-            document.getElementById('contactModal').style.display = 'flex';
+            document.getElementById('contactModal').classList.add('show');
+            document.getElementById('navLinks').classList.remove('show');
         }
 
-        // ปิด Pop-up
         function closeContactModal() {
-            document.getElementById('contactModal').style.display = 'none';
+            document.getElementById('contactModal').classList.remove('show');
         }
 
-        // ปิดเมื่อคลิกนอกกล่อง Modal
-        window.onclick = function(event) {
-            const modal = document.getElementById('contactModal');
-            if (event.target == modal) {
+        function handleModalBackdrop(event) {
+            if (event.target.id === 'contactModal') {
                 closeContactModal();
             }
         }
 
-        // สลับแสดงผล QR Code ระหว่าง LINE และ Facebook
-        function switchQR(type) {
-            const tabBtns = document.querySelectorAll('.qr-tab-btn');
-            tabBtns.forEach(btn => btn.classList.remove('active'));
+        function switchContactQr(type) {
+            const btnLine = document.getElementById('btnQrLine');
+            const btnFb = document.getElementById('btnQrFb');
+            const img = document.getElementById('contactQrImg');
+            const title = document.getElementById('contactQrTitle');
+            const idText = document.getElementById('contactQrId');
 
-            const qrImg = document.getElementById('qrImageDisplay');
-            const qrLabel = document.getElementById('qrLabelText');
-            const qrSub = document.getElementById('qrSubText');
-
-            if (type === 'line') {
-                tabBtns[0].classList.add('active');
-                qrImg.src = "img/QRL";
-                qrLabel.innerText = "สแกน QR Code เพื่อแอด LINE";
-                qrSub.innerText = "LINE ID: ttb.boilereng";
-            } else if (type === 'fb') {
-                tabBtns[1].classList.add('active');
-                // หากคุณมีไฟล์ QR ของ Facebook ในเครื่อง เช่น 'img/QRFB' สามารถเปลี่ยนตรงนี้ได้เช่นกันครับ
-                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/";
-                qrLabel.innerText = "สแกน QR Code ไปยังเพจ Facebook";
-                qrSub.innerText = "วิศวกรรม ทีทีบี บอยเลอร์";
+            if (type === 'fb') {
+                btnFb.classList.add('active');
+                btnLine.classList.remove('active');
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwww.facebook.com%2F';
+                title.textContent = 'สแกน QR Code เพื่อดูเพจ Facebook';
+                idText.textContent = 'FB: วิศวกรรม ทีทีบี บอยเลอร์';
+            } else {
+                btnLine.classList.add('active');
+                btnFb.classList.remove('active');
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~ttb.boilereng';
+                title.textContent = 'สแกน QR Code เพื่อแอด LINE';
+                idText.textContent = 'LINE ID: ttb.boilereng';
             }
         }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeContactModal();
+            }
+        });
     </script>
 
 </body>
