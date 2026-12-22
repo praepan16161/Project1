@@ -1087,136 +1087,171 @@
 
     </div>
 
-     <!-- POPUP MODAL CONTACT HUB -->
-    <div class="contact-modal-overlay" id="contactModal">
-        <div class="contact-modal-content">
-            <!-- ปุ่มปิด X -->
-            <span class="contact-modal-close" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></span>
+    <!-- PROJECT CATEGORY MODAL -->
+    <div class="modal" id="categoryModal" onclick="handleCategoryBackdrop(event)">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="closeModal()" aria-label="ปิดหน้าต่าง"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-title" id="modalCategoryTitle">Category Title</div>
+            <p id="modalCategorySubtitle">รายละเอียดหมวดหมู่ผลงาน</p>
+            <div class="modal-project-list" id="modalProjectList"></div>
+        </div>
+    </div>
 
-            <div class="modal-hub-header">
+    <!-- CONTACT MODAL (MATCHING INDEX) -->
+    <div class="contact-modal-overlay" id="contactModal" onclick="handleModalBackdrop(event)">
+        <div class="contact-modal-card">
+            <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="ปิดหน้าต่าง">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="contact-modal-header">
                 <h2>ติดต่อเราทันที (Contact Us)</h2>
                 <p>พร้อมให้คำปรึกษาและเข้าประเมินหน้างานหม้อต้มไอน้ำโดยทีมวิศวกรผู้เชี่ยวชาญ</p>
             </div>
 
-            <div class="modal-hub-grid">
-                <!-- 3 CLICKABLE DIRECT CARDS -->
-                <div class="modal-direct-links">
-                    
-                    <!-- 1. PHONE DIRECT CALL -->
-                    <a href="tel:0618087732" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon phone-bg">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
+            <div class="contact-modal-grid">
+                <div class="contact-links-col">
+                    <a href="tel:0618087732" class="contact-row-btn">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-phone"><i class="fa-solid fa-phone"></i></div>
                             <div>
-                                <div class="modal-card-title">โทร 061-8087732</div>
-                                <div class="modal-card-sub">กดเพื่อโทรออกติดต่อทีมงานทันที</div>
+                                <div class="contact-row-title">โทร 061-8087732</div>
+                                <div class="contact-row-sub">กดเพื่อโทรออกติดต่อทีมงานทันที</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-right"></i></div>
                     </a>
 
-                    <!-- 2. FACEBOOK PAGE LINK (อัปเดตลิงก์จริง) -->
-                    <a href="https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/#" target="_blank" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon fb-bg">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </div>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="contact-row-btn" onclick="switchContactQr('fb')">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-fb"><i class="fa-brands fa-facebook-f"></i></div>
                             <div>
-                                <div class="modal-card-title">FB: วิศวกรรม ทีทีบี บอยเลอร์</div>
-                                <div class="modal-card-sub">คลิกเพื่อไปยังเพจ Facebook ของเรา</div>
+                                <div class="contact-row-title">FB: วิศวกรรม ทีทีบี บอยเลอร์</div>
+                                <div class="contact-row-sub">คลิกเพื่อไปยังเพจ Facebook ของเรา</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                     </a>
 
-                    <!-- 3. LINE DIRECT LINK -->
-                    <a href="https://line.me/R/ti/p/~ttb.boilereng" target="_blank" class="modal-btn-card">
-                        <div class="modal-card-left">
-                            <div class="modal-card-icon line-bg">
-                                <i class="fa-brands fa-line"></i>
-                            </div>
+                    <a href="https://line.me/ti/p/~ttb.boilereng" target="_blank" rel="noopener noreferrer" class="contact-row-btn" onclick="switchContactQr('line')">
+                        <div class="contact-row-left">
+                            <div class="contact-row-icon icon-line"><i class="fa-brands fa-line"></i></div>
                             <div>
-                                <div class="modal-card-title">Line : ttb.boilereng</div>
-                                <div class="modal-card-sub">คลิกเพื่อเปิดแอป LINE และเพิ่มเพื่อน</div>
+                                <div class="contact-row-title">Line : ttb.boilereng</div>
+                                <div class="contact-row-sub">คลิกเพื่อเปิดแอป LINE และเพิ่มเพื่อน</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <div class="contact-row-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                     </a>
-
                 </div>
 
-                <!-- QR CODE DISPLAY -->
-                <div class="modal-qr-box">
-                    <div class="qr-tabs">
-                        <button class="qr-tab-btn active" onclick="switchQR('line')"><i class="fa-brands fa-line"></i> LINE QR</button>
-                        <button class="qr-tab-btn" onclick="switchQR('fb')"><i class="fa-brands fa-facebook"></i> FB QR</button>
+                <div class="contact-qr-panel">
+                    <div class="contact-qr-tabs">
+                        <button type="button" class="contact-qr-tab active" id="btnQrLine" onclick="switchContactQr('line')">
+                            <i class="fa-brands fa-line"></i> LINE QR
+                        </button>
+                        <button type="button" class="contact-qr-tab" id="btnQrFb" onclick="switchContactQr('fb')">
+                            <i class="fa-brands fa-facebook"></i> FB QR
+                        </button>
                     </div>
-                    <div class="qr-img-wrapper">
-                        <img id="qrImageDisplay" 
-                             src="img/QRL" 
-                             alt="Scan QR Code"
-                             onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://line.me/R/ti/p/~ttb.boilereng';">
+
+                    <div class="contact-qr-box">
+                        <img id="contactQrImg"
+                             src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~ttb.boilereng"
+                             alt="QR Code ติดต่อ TTB Boiler Engineering">
                     </div>
-                    <div class="qr-label" id="qrLabelText">สแกน QR Code เพื่อแอด LINE</div>
-                    <div class="qr-sublabel" id="qrSubText">LINE ID: ttb.boilereng</div>
+
+                    <div class="contact-qr-title" id="contactQrTitle">สแกน QR Code เพื่อแอด LINE</div>
+                    <div class="contact-qr-id" id="contactQrId">LINE ID: ttb.boilereng</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 TTB Boiler Engineering Co., Ltd. All Rights Reserved.</p>
     </footer>
 
-    <!-- JAVASCRIPT FOR MODAL & QR SWITCH -->
-    <script>
+<script>
         function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('show');
+            document.getElementById('navLinks').classList.toggle('show');
         }
 
-        // เปิด Pop-up
+        function openCategoryModal(title, subtitle, projects) {
+            document.getElementById('modalCategoryTitle').textContent = title;
+            document.getElementById('modalCategorySubtitle').textContent = subtitle;
+
+            const listEl = document.getElementById('modalProjectList');
+            listEl.innerHTML = '';
+
+            projects.forEach(function (item) {
+                const card = document.createElement('a');
+                card.className = 'modal-project-item';
+                card.href = item.link || 'service-boiler-pm.html';
+                card.innerHTML =
+                    '<div class="client-badge">' + item.client + '</div>' +
+                    '<h4>' + item.title + ' <i class="fa-solid fa-arrow-right"></i></h4>' +
+                    '<p>' + item.desc + '</p>' +
+                    '<div class="location-badge"><i class="fa-solid fa-location-dot"></i> ' + item.location + '</div>';
+                listEl.appendChild(card);
+            });
+
+            document.getElementById('categoryModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('categoryModal').classList.remove('show');
+        }
+
+        function handleCategoryBackdrop(event) {
+            if (event.target.id === 'categoryModal') {
+                closeModal();
+            }
+        }
+
         function openContactModal() {
-            document.getElementById('contactModal').style.display = 'flex';
+            document.getElementById('contactModal').classList.add('show');
+            document.getElementById('navLinks').classList.remove('show');
         }
 
-        // ปิด Pop-up
         function closeContactModal() {
-            document.getElementById('contactModal').style.display = 'none';
+            document.getElementById('contactModal').classList.remove('show');
         }
 
-        // ปิดเมื่อคลิกนอกกล่อง Modal
-        window.onclick = function(event) {
-            const modal = document.getElementById('contactModal');
-            if (event.target == modal) {
+        function handleModalBackdrop(event) {
+            if (event.target.id === 'contactModal') {
                 closeContactModal();
             }
         }
 
-        // สลับแสดงผล QR Code ระหว่าง LINE และ Facebook
-        function switchQR(type) {
-            const tabBtns = document.querySelectorAll('.qr-tab-btn');
-            tabBtns.forEach(btn => btn.classList.remove('active'));
+        function switchContactQr(type) {
+            const btnLine = document.getElementById('btnQrLine');
+            const btnFb = document.getElementById('btnQrFb');
+            const img = document.getElementById('contactQrImg');
+            const title = document.getElementById('contactQrTitle');
+            const idText = document.getElementById('contactQrId');
 
-            const qrImg = document.getElementById('qrImageDisplay');
-            const qrLabel = document.getElementById('qrLabelText');
-            const qrSub = document.getElementById('qrSubText');
-
-            if (type === 'line') {
-                tabBtns[0].classList.add('active');
-                qrImg.src = "img/QRL";
-                qrLabel.innerText = "สแกน QR Code เพื่อแอด LINE";
-                qrSub.innerText = "LINE ID: ttb.boilereng";
-            } else if (type === 'fb') {
-                tabBtns[1].classList.add('active');
-                // หากคุณมีไฟล์ QR ของ Facebook ในเครื่อง เช่น 'img/QRFB' สามารถเปลี่ยนตรงนี้ได้เช่นกันครับ
-                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.facebook.com/people/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%9A%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C/61583752958964/";
-                qrLabel.innerText = "สแกน QR Code ไปยังเพจ Facebook";
-                qrSub.innerText = "วิศวกรรม ทีทีบี บอยเลอร์";
+            if (type === 'fb') {
+                btnFb.classList.add('active');
+                btnLine.classList.remove('active');
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwww.facebook.com%2F';
+                title.textContent = 'สแกน QR Code เพื่อดูเพจ Facebook';
+                idText.textContent = 'FB: วิศวกรรม ทีทีบี บอยเลอร์';
+            } else {
+                btnLine.classList.add('active');
+                btnFb.classList.remove('active');
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~ttb.boilereng';
+                title.textContent = 'สแกน QR Code เพื่อแอด LINE';
+                idText.textContent = 'LINE ID: ttb.boilereng';
             }
         }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                closeContactModal();
+            }
+        });
     </script>
 
 </body>
