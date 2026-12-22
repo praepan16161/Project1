@@ -336,6 +336,223 @@
         }
 
         /* =====================================================
+           POPUP MODAL CONTACT HUB
+        ===================================================== */
+        .contact-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 15, 45, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contact-modal-overlay.show {
+            display: flex;
+        }
+
+        .contact-modal-content {
+            background: linear-gradient(135deg, #001744 0%, #002878 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 980px;
+            padding: 45px 40px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            animation: modalFadeIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .contact-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+        }
+
+        .contact-modal-close:hover {
+            color: #ffffff;
+            background: #cc0000;
+            transform: rotate(90deg);
+        }
+
+        .modal-hub-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .modal-hub-header h2 {
+            font-family: 'Kanit', sans-serif;
+            font-size: clamp(24px, 3.5vw, 34px);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-hub-header p {
+            font-size: 15px;
+            color: #d0e1fd;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .modal-hub-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .modal-direct-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-btn-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            padding: 16px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .modal-btn-card:hover {
+            transform: translateX(8px);
+            background: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-btn-card:hover .modal-card-title { color: #001a54; }
+        .modal-btn-card:hover .modal-card-sub { color: #445577; }
+        .modal-btn-card:hover .modal-card-action { background: #cc0000; color: #ffffff; }
+
+        .modal-card-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .modal-card-icon.phone-bg { background: linear-gradient(135deg, #ff0055, #cc0000); }
+        .modal-card-icon.fb-bg { background: linear-gradient(135deg, #1877f2, #0d5ec4); }
+        .modal-card-icon.line-bg { background: linear-gradient(135deg, #06c755, #049f43); }
+
+        .modal-card-title { font-size: 17px; font-weight: 700; color: #ffffff; line-height: 1.2; transition: color 0.3s; }
+        .modal-card-sub { font-size: 13px; color: #b9d2ff; transition: color 0.3s; }
+
+        .modal-card-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #ffffff;
+            transition: all 0.3s;
+        }
+
+        .modal-qr-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            color: #001a54;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .qr-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .qr-tab-btn {
+            background: #f0f4fb;
+            border: 1px solid #c5d7f2;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #002b7f;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .qr-tab-btn.active {
+            background: #002b7f;
+            color: #ffffff;
+            border-color: #002b7f;
+        }
+
+        .qr-img-wrapper {
+            width: 175px;
+            height: 175px;
+            margin: 0 auto 12px;
+            padding: 8px;
+            background: #ffffff;
+            border: 1.5px dashed #002b7f;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-label { font-size: 15px; font-weight: 700; color: #001a54; margin-bottom: 4px; }
+        .qr-sublabel { font-size: 12.5px; color: #667799; }
+
+        /* =====================================================
            RESPONSIVE DESIGN (MOBILE & TABLET)
         ===================================================== */
         @media (max-width: 992px) {
@@ -396,6 +613,14 @@
                 max-width: 100%;
                 text-align: center;
             }
+
+            .modal-hub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-modal-content {
+                padding: 35px 20px;
+            }
         }
 
         /* =====================================================
@@ -437,7 +662,7 @@
             <a href="product.html">Product</a>
             <a href="service.html">Service</a>
             <a href="about.html">About us</a>
-            <a href="contact.html" class="nav-btn-contact">Contact</a>
+            <a href="javascript:void(0)" onclick="openContactModal()" class="nav-btn-contact">Contact</a>
         </div>
     </nav>
 
@@ -470,17 +695,116 @@
         </div>
     </section>
 
+    <!-- POPUP MODAL CONTACT HUB -->
+    <div class="contact-modal-overlay" id="contactModal" onclick="handleBackdropClick(event)">
+        <div class="contact-modal-content">
+            <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-hub-header">
+                <h2>ช่องทางการติดต่อ TTB Boiler Engineering</h2>
+                <p>เลือกช่องทางที่สะดวกเพื่อสอบถามข้อมูล ใบเสนอราคา หรือนัดหมายเข้าตรวจสอบหน้างาน</p>
+            </div>
+
+            <div class="modal-hub-grid">
+                <div class="modal-direct-links">
+                    <a href="tel:0000000000" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon phone-bg"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <div class="modal-card-title">โทรศัพท์สายตรง</div>
+                                <div class="modal-card-sub">อัปเดตเบอร์ติดต่อจริงในหน้า contact.html</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
+                    </a>
+
+                    <a href="contact.html" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon fb-bg"><i class="fa-brands fa-facebook-f"></i></div>
+                            <div>
+                                <div class="modal-card-title">Facebook &amp; แบบฟอร์มติดต่อ</div>
+                                <div class="modal-card-sub">ไปที่หน้า Contact เพื่อส่งรายละเอียดโครงการ</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
+                    </a>
+
+                    <a href="contact.html" class="modal-btn-card">
+                        <div class="modal-card-left">
+                            <div class="modal-card-icon line-bg"><i class="fa-brands fa-line"></i></div>
+                            <div>
+                                <div class="modal-card-title">LINE Official Account</div>
+                                <div class="modal-card-sub">ส่งรูปหน้างานหรือไฟล์ BOQ ได้สะดวก</div>
+                            </div>
+                        </div>
+                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
+                    </a>
+                </div>
+
+                <div class="modal-qr-box">
+                    <div class="qr-tabs">
+                        <button type="button" class="qr-tab-btn active" onclick="switchQr('line', this)">LINE OA</button>
+                        <button type="button" class="qr-tab-btn" onclick="switchQr('fb', this)">Facebook</button>
+                    </div>
+                    <div class="qr-img-wrapper">
+                        <img id="qrImage" src="1.png" alt="QR Code ติดต่อ TTB Boiler Engineering">
+                    </div>
+                    <div class="qr-label" id="qrLabel">สแกนเพิ่มเพื่อน LINE OA</div>
+                    <div class="qr-sublabel" id="qrSublabel">เปลี่ยนไฟล์รูป QR จริงได้ตามต้องการ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 TTB Boiler Engineering Co., Ltd. All Rights Reserved.</p>
     </footer>
 
-    <!-- JAVASCRIPT FOR MOBILE MENU -->
+    <!-- JAVASCRIPT FOR MOBILE MENU & CONTACT MODAL -->
     <script>
         function toggleMenu() {
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('show');
         }
+
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('show');
+            document.getElementById('navLinks').classList.remove('show');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('show');
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target.id === 'contactModal') {
+                closeContactModal();
+            }
+        }
+
+        function switchQr(type, btn) {
+            document.querySelectorAll('.qr-tab-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+
+            const qrLabel = document.getElementById('qrLabel');
+            const qrSublabel = document.getElementById('qrSublabel');
+            if (type === 'line') {
+                qrLabel.textContent = 'สแกนเพิ่มเพื่อน LINE OA';
+                qrSublabel.textContent = 'เปลี่ยนไฟล์รูป QR จริงได้ตามต้องการ';
+            } else {
+                qrLabel.textContent = 'สแกนเพจ Facebook TTB Boiler';
+                qrSublabel.textContent = 'ติดตามผลงานและข่าวสารวิศวกรรม';
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeContactModal();
+            }
+        });
     </script>
 
 </body>
