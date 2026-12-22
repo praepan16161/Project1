@@ -33,9 +33,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* =====================================================
-           RESET & BASE STYLES
-        ===================================================== */
         * {
             margin: 0;
             padding: 0;
@@ -49,9 +46,6 @@
             overflow-x: hidden;
         }
 
-        /* =====================================================
-           NAVBAR (RESPONSIVE & CLICKABLE)
-        ===================================================== */
         nav {
             height: 85px;
             background: rgba(255, 255, 255, 0.98);
@@ -171,9 +165,6 @@
             cursor: pointer;
         }
 
-        /* =====================================================
-           HERO SECTION
-        ===================================================== */
         .hero {
             position: relative;
             width: 100%;
@@ -187,7 +178,6 @@
             background: #001a54 url("https://praepan16161.github.io/Project1/1.png?v=3") center / cover no-repeat;
         }
 
-        /* รูปภาพ Background */
         .hero-bg-img {
             position: absolute;
             top: 0;
@@ -199,7 +189,6 @@
             z-index: 1;
         }
 
-        /* เลเยอร์สีโปร่งแสง (ไม่บล็อกการคลิก) */
         .overlay {
             position: absolute;
             inset: 0;
@@ -208,7 +197,6 @@
             pointer-events: none;
         }
 
-        /* HERO LEFT CONTENT */
         .hero-text {
             position: relative;
             z-index: 10;
@@ -238,7 +226,6 @@
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
         }
 
-        /* GLITCH BUTTON */
         .btn {
             position: relative;
             display: inline-block;
@@ -281,7 +268,6 @@
             color: #001a54;
         }
 
-        /* HERO RIGHT SLOGAN TEXT */
         .hero-right-text {
             position: relative;
             z-index: 10;
@@ -335,9 +321,6 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* =====================================================
-           POPUP MODAL CONTACT HUB
-        ===================================================== */
         .contact-modal-overlay {
             display: none;
             position: fixed;
@@ -434,6 +417,9 @@
         }
 
         .modal-btn-card {
+            width: 100%;
+            text-align: left;
+            font-family: 'Kanit', sans-serif;
             background: rgba(255, 255, 255, 0.08);
             border: 1.5px solid rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(8px);
@@ -444,6 +430,7 @@
             align-items: center;
             justify-content: space-between;
             color: #ffffff;
+            cursor: pointer;
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
@@ -550,20 +537,33 @@
         }
 
         .qr-label { font-size: 15px; font-weight: 700; color: #001a54; margin-bottom: 4px; }
-        .qr-sublabel { font-size: 12.5px; color: #667799; }
+        .qr-sublabel { font-size: 12.5px; color: #667799; margin-bottom: 12px; }
 
-        /* =====================================================
-           RESPONSIVE DESIGN (MOBILE & TABLET)
-        ===================================================== */
+        .qr-action-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .qr-copy-btn {
+            background: #002b7f;
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .qr-copy-btn:hover {
+            background: #001a54;
+        }
+
         @media (max-width: 992px) {
-            nav {
-                padding: 0 25px;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
+            nav { padding: 0 25px; }
+            .mobile-menu-btn { display: block; }
             .nav-links {
                 position: absolute;
                 top: 85px;
@@ -577,23 +577,14 @@
                 display: none;
                 z-index: 99999;
             }
-
-            .nav-links.show {
-                display: flex;
-            }
-
+            .nav-links.show { display: flex; }
             .nav-links a {
                 width: 100%;
                 text-align: center;
                 padding: 14px 0;
                 border-bottom: 1px solid #edf2f9;
             }
-
-            .nav-links a.nav-btn-contact {
-                margin: 15px auto;
-                width: 80%;
-            }
-
+            .nav-links a.nav-btn-contact { margin: 15px auto; width: 80%; }
             .hero {
                 flex-direction: column;
                 justify-content: center;
@@ -603,29 +594,11 @@
                 height: auto;
                 min-height: 100vh;
             }
-
-            .hero-text {
-                max-width: 100%;
-                text-align: center;
-            }
-
-            .hero-right-text {
-                max-width: 100%;
-                text-align: center;
-            }
-
-            .modal-hub-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-modal-content {
-                padding: 35px 20px;
-            }
+            .hero-text, .hero-right-text { max-width: 100%; text-align: center; }
+            .modal-hub-grid { grid-template-columns: 1fr; }
+            .contact-modal-content { padding: 35px 20px; }
         }
 
-        /* =====================================================
-           FOOTER
-        ===================================================== */
         footer {
             background: linear-gradient(135deg, #001a54, #000d2b);
             color: #ffffff;
@@ -636,16 +609,12 @@
             z-index: 10;
         }
 
-        footer p {
-            font-size: 13px;
-            color: #a0b4d8;
-        }
+        footer p { font-size: 13px; color: #a0b4d8; }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
     <nav>
         <a href="index.html" class="nav-logo">
             <div class="nav-logo-box">TTB</div>
@@ -666,7 +635,6 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
     <section class="hero">
         <img src="https://praepan16161.github.io/Project1/1.png?v=3"
              alt="TTB Boiler Engineering - งานติดตั้งและซ่อมบำรุงหม้อไอน้ำ"
@@ -674,7 +642,6 @@
 
         <div class="overlay"></div>
 
-        <!-- HERO LEFT TEXT -->
         <div class="hero-text">
             <h1>WELCOME</h1>
             <p>TTB Boiler Engineering &amp; Project</p>
@@ -683,7 +650,6 @@
             </a>
         </div>
 
-        <!-- HERO RIGHT SLOGAN TEXT -->
         <div class="hero-right-text">
             <div class="hero-slogan-main">
                 รับทำ <span class="eng-text">Boiler</span> <br>
@@ -695,7 +661,6 @@
         </div>
     </section>
 
-    <!-- POPUP MODAL CONTACT HUB -->
     <div class="contact-modal-overlay" id="contactModal" onclick="handleBackdropClick(event)">
         <div class="contact-modal-content">
             <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="Close Modal">
@@ -704,7 +669,7 @@
 
             <div class="modal-hub-header">
                 <h2>ช่องทางการติดต่อ TTB Boiler Engineering</h2>
-                <p>เลือกช่องทางที่สะดวกเพื่อสอบถามข้อมูล ใบเสนอราคา หรือนัดหมายเข้าตรวจสอบหน้างาน</p>
+                <p>กดเลือกช่องทางเพื่อดู QR Code หรือคัดลอกข้อมูลติดต่อได้ทันทีโดยไม่เปลี่ยนหน้า</p>
             </div>
 
             <div class="modal-hub-grid">
@@ -714,60 +679,79 @@
                             <div class="modal-card-icon phone-bg"><i class="fa-solid fa-phone"></i></div>
                             <div>
                                 <div class="modal-card-title">โทรศัพท์สายตรง</div>
-                                <div class="modal-card-sub">อัปเดตเบอร์ติดต่อจริงในหน้า contact.html</div>
+                                <div class="modal-card-sub">เปลี่ยนเบอร์โทรในโค้ดเป็นเบอร์จริง</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="modal-card-action"><i class="fa-solid fa-phone-arrow-up-right"></i></div>
                     </a>
 
-                    <a href="contact.html" class="modal-btn-card">
+                    <button type="button" class="modal-btn-card" onclick="selectChannel('fb')">
                         <div class="modal-card-left">
                             <div class="modal-card-icon fb-bg"><i class="fa-brands fa-facebook-f"></i></div>
                             <div>
-                                <div class="modal-card-title">Facebook &amp; แบบฟอร์มติดต่อ</div>
-                                <div class="modal-card-sub">ไปที่หน้า Contact เพื่อส่งรายละเอียดโครงการ</div>
+                                <div class="modal-card-title">Facebook Page</div>
+                                <div class="modal-card-sub">กดเพื่อแสดง QR และข้อมูลเพจด้านข้าง</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
-                    </a>
+                        <div class="modal-card-action"><i class="fa-solid fa-qrcode"></i></div>
+                    </button>
 
-                    <a href="contact.html" class="modal-btn-card">
+                    <button type="button" class="modal-btn-card" onclick="selectChannel('line')">
                         <div class="modal-card-left">
                             <div class="modal-card-icon line-bg"><i class="fa-brands fa-line"></i></div>
                             <div>
                                 <div class="modal-card-title">LINE Official Account</div>
-                                <div class="modal-card-sub">ส่งรูปหน้างานหรือไฟล์ BOQ ได้สะดวก</div>
+                                <div class="modal-card-sub">กดเพื่อแสดง QR และคัดลอก ID ด้านข้าง</div>
                             </div>
                         </div>
-                        <div class="modal-card-action"><i class="fa-solid fa-chevron-right"></i></div>
-                    </a>
+                        <div class="modal-card-action"><i class="fa-solid fa-qrcode"></i></div>
+                    </button>
                 </div>
 
                 <div class="modal-qr-box">
                     <div class="qr-tabs">
-                        <button type="button" class="qr-tab-btn active" onclick="switchQr('line', this)">LINE OA</button>
-                        <button type="button" class="qr-tab-btn" onclick="switchQr('fb', this)">Facebook</button>
+                        <button type="button" class="qr-tab-btn active" id="tabLine" onclick="selectChannel('line')">LINE OA</button>
+                        <button type="button" class="qr-tab-btn" id="tabFb" onclick="selectChannel('fb')">Facebook</button>
                     </div>
                     <div class="qr-img-wrapper">
                         <img id="qrImage" src="1.png" alt="QR Code ติดต่อ TTB Boiler Engineering">
                     </div>
                     <div class="qr-label" id="qrLabel">สแกนเพิ่มเพื่อน LINE OA</div>
-                    <div class="qr-sublabel" id="qrSublabel">เปลี่ยนไฟล์รูป QR จริงได้ตามต้องการ</div>
+                    <div class="qr-sublabel" id="qrSublabel">@ttbboiler</div>
+                    <div class="qr-action-row">
+                        <button type="button" class="qr-copy-btn" onclick="copyContactInfo()">
+                            <i class="fa-regular fa-copy"></i> คัดลอกข้อมูล
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 TTB Boiler Engineering Co., Ltd. All Rights Reserved.</p>
     </footer>
 
-    <!-- JAVASCRIPT FOR MOBILE MENU & CONTACT MODAL -->
     <script>
+        const contactInfo = {
+            line: {
+                label: 'สแกนเพิ่มเพื่อน LINE OA',
+                sublabel: '@ttbboiler',
+                copyValue: '@ttbboiler',
+                qr: '1.png'
+            },
+            fb: {
+                label: 'สแกนเพจ Facebook TTB Boiler',
+                sublabel: 'TTB Boiler Engineering',
+                copyValue: 'TTB Boiler Engineering',
+                qr: '1.png'
+            }
+        };
+
+        let currentChannel = 'line';
+
         function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('show');
+            document.getElementById('navLinks').classList.toggle('show');
         }
 
         function openContactModal() {
@@ -785,19 +769,20 @@
             }
         }
 
-        function switchQr(type, btn) {
-            document.querySelectorAll('.qr-tab-btn').forEach(el => el.classList.remove('active'));
-            btn.classList.add('active');
+        function selectChannel(type) {
+            currentChannel = type;
+            const info = contactInfo[type];
+            document.getElementById('tabLine').classList.toggle('active', type === 'line');
+            document.getElementById('tabFb').classList.toggle('active', type === 'fb');
+            document.getElementById('qrLabel').textContent = info.label;
+            document.getElementById('qrSublabel').textContent = info.sublabel;
+            document.getElementById('qrImage').src = info.qr;
+        }
 
-            const qrLabel = document.getElementById('qrLabel');
-            const qrSublabel = document.getElementById('qrSublabel');
-            if (type === 'line') {
-                qrLabel.textContent = 'สแกนเพิ่มเพื่อน LINE OA';
-                qrSublabel.textContent = 'เปลี่ยนไฟล์รูป QR จริงได้ตามต้องการ';
-            } else {
-                qrLabel.textContent = 'สแกนเพจ Facebook TTB Boiler';
-                qrSublabel.textContent = 'ติดตามผลงานและข่าวสารวิศวกรรม';
-            }
+        function copyContactInfo() {
+            const value = contactInfo[currentChannel].copyValue;
+            navigator.clipboard?.writeText(value);
+            document.getElementById('qrSublabel').textContent = 'คัดลอกแล้ว: ' + value;
         }
 
         document.addEventListener('keydown', function (event) {
