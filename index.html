@@ -320,14 +320,14 @@
             inset: 0;
             background: rgba(3, 14, 38, 0.72);
             backdrop-filter: blur(5px);
-            z-index: 100000;
+            z-index: 2147483647;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
 
         .contact-modal-overlay.show {
-            display: flex;
+            display: flex !important;
         }
 
         .contact-modal-card {
@@ -610,7 +610,7 @@
             <a href="product.html">Product</a>
             <a href="service.html">Service</a>
             <a href="about.html">About us</a>
-            <a href="javascript:void(0)" onclick="openContactModal()" class="nav-btn-contact">Contact</a>
+            <a href="javascript:void(0)" onclick="openContactModal(); return false;" class="nav-btn-contact">Contact</a>
         </div>
     </nav>
 
